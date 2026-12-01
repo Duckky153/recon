@@ -153,3 +153,25 @@ main { padding-bottom: 40px; }
   .row .why { grid-column: 1 / -1; padding-left: 2ch; }
   .under { padding: 0 16px; }
 }
+
+/* readability pass, 2026-12-01 */
+.lede { margin: 10px auto 0; max-width: 46rem; font-size: 17px; line-height: 1.45; color: var(--text); }
+.quote { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.quote .src { display: inline; margin: 0; font-size: 14px; }
+h1 .accent { color: #4C5FD5; }
+.tag { font: 400 14px/1 var(--sans, inherit); text-transform: none; letter-spacing: 0; }
+.label { font-size: 14px; }
+.hint { display: block; font-size: 14px; }
+.hint .t { display: none; }
+.doc { font-size: 14px; }
+.copy { font-size: 14px; }
+.scores .how a { text-decoration-color: var(--muted); }
+.scores .def { color: var(--muted); font-size: 15px; }
+@media (min-width: 901px) { .panes { height: clamp(460px, calc(100vh - 330px), 720px); } }
+@media (max-width: 900px) {
+  .out { height: auto; min-height: 0; }
+  .out .log { overflow: visible; }
+  .hint .c { display: none; }
+  .hint .t { display: inline; }
+}
+@media (max-width: 900px) { .lede { font-size: 16px; text-align: left; } }

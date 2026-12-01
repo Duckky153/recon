@@ -31,3 +31,4 @@ All logged in `lock.json`.
 
 ## Less text on the page
 - The Scores section was cut to the two tables, one line under each, the cost and a link to this README's "How it was tested". No number changed; the detail that was there is in the README.
+- **Readability pass** (a fresh reader as a busy founder, 2026-12-01). No number, result or claim changed. The headline says "documents"; a line under it says what Recon is and where the AI is used; the quote sits on one quiet line. Scores show under the terminal without a click, with one line saying what the no-AI reader is and plainer row words ("Second test: fresh documents"). The held list says it is held for a person and how to open a line; each shown document puts the draft note before the steps, drops lines made only of rule characters (line numbers kept) and labels the line the AI doubted. Larger labels and document text; on a phone the output grows to fit and the count links scroll to it. A plain link-preview card.

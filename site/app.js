@@ -83,6 +83,10 @@
     $("held-count").textContent = heldN();
     $("foot-cleared").textContent = counts.cleared + " cleared";
     $("foot-aside").textContent = counts.set_aside + " set aside";
+    if (!KEY()) {
+      var ai = res.filter(function (r) { return r.kind !== "own_invoice"; }).length;
+      $("lede-ai").textContent = ai + " documents read by the AI, " + (res.length - ai) + " of the company's own invoices checked by code.";
+    }
   }
   function heldRow(r, gone) {
     var b = el("button", "row" + (gone ? " gone" : ""));
@@ -180,7 +184,7 @@
   function cmdLine(text) { return line(text, "cmd"); }
   function roomBelow(node) {
     Array.prototype.forEach.call(log.querySelectorAll(".tail"), function (t) { t.parentNode.removeChild(t); });
-    if (!node) return;
+    if (!node || PHONE.matches) return;
     var below = log.scrollHeight - (node.offsetTop - log.offsetTop);
     var need = log.clientHeight - below - 4;
     if (need > 0) { var t = el("div", "tail"); t.style.height = need + "px"; log.appendChild(t); }
@@ -294,6 +298,7 @@
     }
     if (d.quote) { blank(); line([[d.quote_label + ": "], ["“" + d.quote + "”", "bright"]]); }
     if (d.next) { blank(); line([[d.next.text + ": "], runButton(d.next.command)]); }
+    if (d.note) { blank(); noteBlock(d.note); }
     if (d.steps.length) {
       blank();
       line([["Steps", "dim"]]);
@@ -301,7 +306,6 @@
       d.steps.forEach(function (s) { line([[pad(tag(s.who), tw), "lav"], [s.text]], tw === 12 ? "hang h14" : "hang h9"); });
     }
     if (d.cleared_notes.length) { blank(); d.cleared_notes.forEach(function (n) { line(n); }); }
-    if (d.note) { blank(); noteBlock(d.note); }
   }
 
   function noteBlock(note) {
@@ -354,7 +358,8 @@
       var n = String(i + 1);
       // long runs of spaces (column padding) are shortened so a line wraps next to its number; the words are unchanged
       var shown = s.replace(/^ {7,}/, "      ").replace(/(\S) {4,}/g, "$1   ");
-      var node = line([[pad(n, 4), "dim"], [shown, n === doubted ? "mark" : ""]], "docline", box);
+      if (/[=\-_]{3,}/.test(s) && /^[\s=\-_]+$/.test(s)) return;
+      var node = line([[pad(n, 4), "dim"], [shown, n === doubted ? "mark" : ""]].concat(n === doubted ? [["  \u25c2 the AI wasn't sure about this line", "dim"]] : []), "docline", box);
       if (n === doubted) marked = node;
     });
     return marked;
@@ -541,7 +546,10 @@
     if (e.key === "ArrowDown" && history.length) { hpos = Math.min(history.length, hpos + 1); input.value = history[hpos] || ""; e.preventDefault(); }
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-cmd]"), function (b) {
-    b.addEventListener("click", function () { if (!busy) { log.textContent = ""; typeAndRun(b.dataset.cmd); } });
+    b.addEventListener("click", function () {
+      if (!busy) { log.textContent = ""; typeAndRun(b.dataset.cmd); }
+      if (PHONE.matches) document.querySelector(".out").scrollIntoView({ behavior: FILM ? "auto" : "smooth", block: "start" });
+    });
   });
   if (PHONE.addEventListener) PHONE.addEventListener("change", function () { if (D) renderHeld(); });
 
@@ -551,14 +559,14 @@
     var stopped = S.no_ai && S.no_ai.stopped_on ? Object.keys(S.no_ai.stopped_on).length : 0;
     var t = el("table");
     var head = el("tr");
-    ["", "AI", "No-AI reader"].forEach(function (h) { head.appendChild(el("th", "", h)); });
+    ["", "AI", "No AI (text patterns)"].forEach(function (h) { head.appendChild(el("th", "", h)); });
     t.appendChild(head);
     var of = function (n, d) { return n + " of " + d; };
     [["Wrongly cleared", of(a.wrongly_cleared.length, a.problems), b ? of(b.wrongly_cleared.length, b.problems) : ""],
       ["Clean documents cleared", of(a.clean_cleared, a.clean), b ? of(b.clean_cleared, b.clean) : ""],
       ["Held or set aside for the right reason", of(a.right_reason, a.problems), b ? of(b.right_reason, b.problems) : ""],
-      ["Held because it wasn't sure", String(a.unsure.length), b ? String(b.unsure.length) + (stopped ? " (it stopped with an error)" : "") : ""],
-      ["Sender's reason quoted", of(S.ai.quotes.quoted, S.ai.quotes.had_one), S.no_ai ? "not tried" : ""]]
+      ["Held because the reader wasn't sure", String(a.unsure.length), b ? String(b.unsure.length) + (stopped ? " (stopped on an error)" : "") : ""],
+      ["Sender's own explanation quoted", of(S.ai.quotes.quoted, S.ai.quotes.had_one), S.no_ai ? "not tried" : ""]]
       .forEach(function (row) {
         var tr = el("tr");
         row.forEach(function (c, i) { tr.appendChild(el(i ? "td" : "th", "", c)); });
@@ -578,11 +586,12 @@
     }
     var F = D.fair_test && D.fair_test.readers;
     var run = S.ai.run || {}, frun = F && F.ai && F.ai.run;
-    p("October, scored against an answer key written by AI.");
+    p("The no-AI reader is code that uses exact part numbers and fixed text patterns.", "def");
+    p("October, scored against the answer key AI wrote along with the made-up month.");
     body.appendChild(scoreTable(S));
     p("The no-AI reader matched or beat the AI on every decision. Only the AI quoted the sender's reason.", "line");
     if (F && F.ai && F.no_ai) {
-      body.appendChild(el("h3", "", "Fair test"));
+      body.appendChild(el("h3", "", "Second test: fresh documents"));
       p("Freshly written documents neither reader had seen, with the same planted cases.");
       body.appendChild(scoreTable(F));
       p("The no-AI reader was again slightly ahead.", "line");
