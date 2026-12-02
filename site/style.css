@@ -175,3 +175,48 @@ h1 .accent { color: #4C5FD5; }
   .hint .t { display: inline; }
 }
 @media (max-width: 900px) { .lede { font-size: 16px; text-align: left; } }
+
+/* less crowded, 2026-12-02: one sentence under the headline, the terminal shows one record, the held list is its own section */
+.intro { padding-top: 28px; padding-bottom: 28px; }
+.panes { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 901px) { .panes { height: clamp(420px, calc(100vh - 290px), 640px); } }
+.heldsec { max-width: 980px; margin: 56px auto 0; padding: 0 24px; }
+.heldsec .label { padding: 0; font: 600 24px/1.25 var(--sans); letter-spacing: -0.01em; text-transform: none; color: var(--head); }
+.heldsec .hint { display: block; padding: 4px 0 14px; color: var(--muted); font-size: 16px; }
+.heldsec .list { overflow: visible; padding: 0; font-family: var(--sans); }
+.heldsec .group { padding: 18px 0 6px; font-size: 14px; letter-spacing: 0.04em; color: var(--muted); }
+.heldsec .row { grid-template-columns: minmax(0, 1.2fr) 110px minmax(0, 1.5fr); gap: 0 20px; min-height: 44px; align-items: center; padding: 0 12px;
+  border-bottom: 1px solid var(--hair); font-size: 16px; color: var(--head); line-height: 1.4; }
+.heldsec .row:hover { background: var(--frame); }
+.heldsec .row[aria-current="true"] { background: var(--frame); color: var(--head); box-shadow: inset 3px 0 0 var(--accent); }
+.heldsec .row .why, .heldsec .row[aria-current="true"] .why { color: var(--text); }
+.heldsec .more { margin: 14px 0 0; font-size: 16px; color: #4C5FD5; }
+.heldsec .foot { border: 0; padding: 18px 0 0; gap: 24px; font-size: 16px; }
+.heldsec .cmd-link { color: #4C5FD5; }
+.scores { margin-top: 64px; }
+@media (max-width: 900px) {
+  .heldsec { margin-top: 40px; padding: 0 16px; }
+  .heldsec .row { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 6px; }
+  .heldsec .row .why { grid-column: 1 / -1; padding-left: 0; }
+}
+.lede { max-width: 54rem; }
+.tag { font-size: 16px; }
+.bar span { font-size: 14px; }
+
+/* less crowded, round 2: the company's own spacing, a narrower sentence, record text 16 px and at most about 75 characters a line */
+.intro { padding-top: 104px; padding-bottom: 64px; }
+.lede { max-width: 600px; }
+.frame { margin-top: 36px; }
+.term { font-size: 16px; }
+.out .log { max-width: 82ch; }
+.under { max-width: 75ch; margin-left: auto; margin-right: auto; }
+@media (min-width: 901px) { .panes { height: clamp(460px, calc(100vh - 300px), 680px); } }
+@media (max-width: 900px) {
+  .intro { padding-top: 56px; padding-bottom: 48px; }
+  .frame { margin-top: 0; }
+}
+
+/* less crowded, round 3: the company's gap above the headline, record lines at most 75 characters, a 16 px header line */
+@media (min-width: 901px) { .intro { padding-top: 135px; } }
+.out .log { max-width: 75ch; }
+#out-label { font-size: 16px; }

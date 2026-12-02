@@ -85,7 +85,7 @@
     $("foot-aside").textContent = counts.set_aside + " set aside";
     if (!KEY()) {
       var ai = res.filter(function (r) { return r.kind !== "own_invoice"; }).length;
-      $("lede-ai").textContent = ai + " documents read by the AI, " + (res.length - ai) + " of the company's own invoices checked by code.";
+      if ($("lede-ai")) $("lede-ai").textContent = ai + " documents read by the AI, " + (res.length - ai) + " of the company's own invoices checked by code.";
     }
   }
   function heldRow(r, gone) {
@@ -117,7 +117,7 @@
     }
     var goneSet = {};
     (gone || []).forEach(function (d) { goneSet[d] = true; });
-    var limit = PHONE.matches && !expanded ? 6 : Infinity, shown = 0, first = null;
+    var limit = !expanded ? 8 : Infinity, shown = 0, first = null;
     [["Bills", function (r) { return !isCustomer(r); }], ["Customers", isCustomer]].forEach(function (g) {
       var part = rows.filter(g[1]);
       if (!part.length || shown >= limit) return;
@@ -158,8 +158,9 @@
 
   // ---------------------------------------------------------------- the log
   // a line is a list of [text, class] pieces (or nodes)
-  // codes such as PO-1211, D-1022 or TM-BL48-220 never break at their hyphen when a line wraps
-  var CODE = /\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\b/g;
+  // codes such as PO-1211, D-1022 or TM-BL48-220 never break at their hyphen when a line wraps,
+  // and "PO-1188 line 1" stays together
+  var CODE = /\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?: line \d+)?\b/g;
   function fill(node, text) {
     var last = 0, m;
     CODE.lastIndex = 0;
@@ -281,7 +282,7 @@
         blank();
         var tbl = el("div", "tbl");
         log.appendChild(tbl);
-        line([[(pad("", w0) + d.columns.map(function (c, i) { return pad(c, cw[i]); }).join("")).replace(/\s+$/, ""), "dim"]], "pre", tbl);
+        line([[(pad("item", w0) + d.columns.map(function (c, i) { return pad(c, cw[i]); }).join("")).replace(/\s+$/, ""), "dim"]], "pre", tbl);
         d.rows.forEach(function (x) {
           var pieces = [[pad(x.label, w0)]];
           for (var i = 0; i < 3; i++) pieces.push([i === 2 ? x.cells[i] : pad(x.cells[i], cw[i]), x.mark === i ? "mark" : ""]);
@@ -512,7 +513,9 @@
     if (busy) return;
     log.textContent = "";
     typeAndRun("recon show " + doc);
-    if (PHONE.matches) document.querySelector(".out").scrollIntoView({ behavior: FILM ? "auto" : "smooth", block: "start" });
+    var term = document.querySelector(".term");
+    if (term && term.getBoundingClientRect().top < 0 || term && term.getBoundingClientRect().top > window.innerHeight * 0.4)
+      term.scrollIntoView({ behavior: FILM ? "auto" : "smooth", block: "start" });
   }
 
   // typing a command into the prompt, then running it, the way a person would
@@ -626,8 +629,7 @@
     renderHeld();
     renderScores();
     if (location.hash === "#scores") { $("scores").hidden = false; setTimeout(function () { $("scores").scrollIntoView(); }, 50); }
-    cmdLine("recon run --month " + D.month);
-    doRun();
+    if (!PHONE.matches) { cmdLine("recon run --month " + D.month); doRun(); }
     if (extra.length) line([["You logged " + extra.length + " deliver" + (extra.length === 1 ? "y" : "ies") + " here before. Type reset to put the month back.", "dim"]]);
     var first = firstHeldBill();
     if (first) {

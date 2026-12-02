@@ -27,26 +27,16 @@
 
 <main>
   <section class="intro">
-    <h1><span id="h-cleared">23</span> of <span id="h-total">50</span> documents cleared, <span class="accent" id="h-held">22</span>&nbsp;held, <span id="h-aside">5</span>&nbsp;set&nbsp;aside.</h1>
-    <p class="lede">An invoice checker: it clears what matches the order and delivery, and holds the rest with a reason. <span id="lede-ai"></span></p>
-    <p class="quote">“Some days you’ll be building an agent to reconcile invoices” <span class="src">· Pantograph, Operations Generalist posting</span></p>
+    <h1><span id="h-cleared">23</span> documents cleared, <span class="accent" id="h-held">22</span>&nbsp;held, <span id="h-aside">5</span>&nbsp;set&nbsp;aside.</h1>
+    <p class="lede">An invoice checker: it clears what matches the order and delivery, holds the rest with a reason, and in testing wrongly cleared none.</p>
   </section>
 
   <div class="frame">
     <div class="term" id="term">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
       <div class="panes">
-        <section class="pane held" aria-labelledby="held-label">
-          <div class="label" id="held-label">Held for a person / <span id="held-count">22</span></div>
-          <div class="hint"><span class="c">Click</span><span class="t">Tap</span> a line to see why. Bills come first, then customers.</div>
-          <div class="list" id="held-list"></div>
-          <div class="foot">
-            <button type="button" class="cmd-link" data-cmd="recon cleared" id="foot-cleared">23 cleared</button>
-            <button type="button" class="cmd-link" data-cmd="recon set-aside" id="foot-aside">5 set aside</button>
-          </div>
-        </section>
         <section class="pane out" aria-labelledby="out-label">
-          <div class="label" id="out-label">Recon / <span class="co">Halden Robotics / </span><span id="month-name">October 2026</span></div>
+          <div class="label" id="out-label">Recon / <span class="co">Halden Robotics / </span><span id="month-name">October 2026</span> · <span id="h-total">50</span>&nbsp;documents · made&#8209;up&nbsp;month</div>
           <div class="log" id="log" aria-live="polite"></div>
           <form class="prompt" id="prompt" autocomplete="off">
             <label for="cmd" class="prompt-sign">$</label>
@@ -57,6 +47,16 @@
     </div>
     <p class="under">Made-up month, written by AI with problems planted on purpose. Recon never pays or sends anything.</p>
   </div>
+
+  <section class="heldsec held" aria-labelledby="held-label">
+    <div class="label" id="held-label">Held for a person / <span id="held-count">22</span></div>
+    <div class="hint"><span class="c">Click</span><span class="t">Tap</span> a line to see why. Bills come first, then customers.</div>
+    <div class="list" id="held-list"></div>
+    <div class="foot">
+      <button type="button" class="cmd-link" data-cmd="recon cleared" id="foot-cleared">23 cleared</button>
+      <button type="button" class="cmd-link" data-cmd="recon set-aside" id="foot-aside">5 set aside</button>
+    </div>
+  </section>
 
   <section class="scores" id="scores" aria-labelledby="scores-title">
     <h2 id="scores-title">Scores</h2>
