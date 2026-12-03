@@ -5,7 +5,7 @@
   3. every file fingerprinted in lock.json is unchanged since the lock, or its change is logged there with a reason;
   4. the saved October answers came from the locked questions;
   5. the numbers typed into the page match the run it shows;
-  6. the fair-test sample is as locked before its read, and it was read by the readers locked for October.
+  6. the second test's sample is as locked before its read, and it was read by the readers locked for October.
 
     python3 tests/test_public.py
 """
@@ -85,19 +85,19 @@ check("the October answers came from the locked questions", saved["run"]["questi
       f"{saved['run']['question_version']} vs {lock['question_version']}")
 check("the October answers cover all 42 documents the AI reads", len(saved["readings"]) == 42, str(len(saved["readings"])))
 
-# 6. the fair test: the sample is as locked before its read, and both readers were the October ones
+# 6. the second test: the sample is as locked before its read, and both readers were the October ones
 hl = ROOT / "holdout" / "lock.json"
 if hl.exists():
     held = json.loads(hl.read_text())
     files = ["holdout/books.json", "holdout/slots-2026-10.json"] + sorted(f"holdout/docs/{q.name}" for q in (ROOT / "holdout" / "docs").glob("*.txt"))
     now = {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in files}
-    check("the fair-test sample is unchanged since its lock", now == held["fingerprints"], str([f for f in set(now) | set(held["fingerprints"]) if now.get(f) != held["fingerprints"].get(f)]))
-    check("the fair test used the readers locked for October", all(held["readers"][f] == lock["fingerprints"][f] for f in ("questions.json", "ai_read.py", "baseline.py")))
+    check("the second test's sample is unchanged since its lock", now == held["fingerprints"], str([f for f in set(now) | set(held["fingerprints"]) if now.get(f) != held["fingerprints"].get(f)]))
+    check("the second test used the readers locked for October", all(held["readers"][f] == lock["fingerprints"][f] for f in ("questions.json", "ai_read.py", "baseline.py")))
     ai = ROOT / "holdout" / "answers-ai.json"
     if ai.exists():
         fa = json.loads(ai.read_text())
-        check("the fair-test AI answers came from the locked questions", fa["run"]["question_version"] == lock["question_version"])
-        check("the fair-test AI answers cover all 42 documents the AI reads", len(fa["readings"]) == 42, str(len(fa["readings"])))
+        check("the second test's AI answers came from the locked questions", fa["run"]["question_version"] == lock["question_version"])
+        check("the second test's AI answers cover all 42 documents the AI reads", len(fa["readings"]) == 42, str(len(fa["readings"])))
 
 print(f"\n{'all passed' if not FAILS else str(len(FAILS)) + ' failed'}")
 sys.exit(1 if FAILS else 0)

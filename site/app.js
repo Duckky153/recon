@@ -94,7 +94,7 @@
     b.dataset.doc = r.doc;
     var a = amountOf(r);
     b.appendChild(el("span", "who", r.from_name));
-    b.appendChild(el("span", "amt", a ? R.dollars(a) : ""));
+    b.appendChild(el("span", a ? "amt" : "amt dim", a ? R.dollars(a) : "no amount"));
     b.appendChild(el("span", "why", gone ? "cleared" : det[r.doc].row));
     if (gone) { b.disabled = true; return b; }
     b.setAttribute("aria-label", r.from_name + (a ? ", " + R.dollars(a) : "") + ", " + det[r.doc].row + ". Show why.");
@@ -388,7 +388,7 @@
         var b = el("button", "entry");
         b.type = "button";
         b.appendChild(el("span", "who", r.from_name));
-        b.appendChild(el("span", "amt", a ? R.dollars(a) : ""));
+        b.appendChild(el("span", a ? "amt" : "amt dim", a ? R.dollars(a) : r.outcome === "set_aside" ? "" : "no amount"));
         b.appendChild(el("span", "why", what(r)));
         b.addEventListener("click", function () { openDoc(r.doc); });
         log.appendChild(b);
@@ -601,7 +601,7 @@
     }
     if (run.cost_dollars !== undefined) {
       var c1 = "$" + run.cost_dollars.toFixed(3), c2 = frun ? "$" + frun.cost_dollars.toFixed(3) : null;
-      p(c2 === null ? "The AI cost " + c1 + "." : c1 === c2 ? "The AI cost " + c1 + " for each of the two tests." : "The AI cost " + c1 + " for October and " + c2 + " for the fair test.", "line");
+      p(c2 === null ? "The AI cost " + c1 + "." : c1 === c2 ? "The AI cost " + c1 + " for each of the two tests." : "The AI cost " + c1 + " for October and " + c2 + " for the second test.", "line");
     }
   }
   $("scores-link").addEventListener("click", function (e) {
