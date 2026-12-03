@@ -2,7 +2,7 @@
 
 Recon checks a month of supplier bills and customer payments for a made-up robot maker, from the terminal. It clears what matches the orders and what arrived, holds the rest with a one-line reason and a drafted note, and never pays or sends anything.
 
-Pantograph's Operations Generalist posting says “Some days you’ll be building an agent to reconcile invoices”. This is my version of that, on sample data.
+It is a small reconciliation agent, run on sample data.
 
 **The page:** https://duckky153.github.io/recon/
 
